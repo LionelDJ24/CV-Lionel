@@ -2,15 +2,11 @@
 // Composant Welcome.astro - Version optimisée
 ---
 <div id="welcome">
-  <div class="background-animation">
-    <div class="circle circle-1"></div>
-    <div class="circle circle-2"></div>
-    <div class="circle circle-3"></div>
-  </div>
   
   <div class="hero-content">
     <div class="hero-text">
-      <h1 class="glitch" data-text="Lionel Ndoizine">Lionel Ndoizine</h1>
+      <p class="kicker">Portfolio · Cybersécurité &amp; réseaux</p>
+      <h1 class="hero-name">Lionel Ndoizine</h1>
       <div class="subtitle-wrapper">
         <p class="subtitle">Élève-ingénieur en cybersécurité – ESAIP · Erasmus à Madrid</p>
         <p class="description">Je recherche un <span class="highlight">stage de fin d'études de 6 mois à partir d'avril 2027</span> en coordination de projets cybersécurité ou en gouvernance de la sécurité (GRC), à l'interface entre équipes techniques et organisation.</p>
@@ -27,375 +23,144 @@
         <a href="#contact" class="btn btn-secondary">Me contacter</a>
       </div>
     </div>
-    
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="arrow-down"></div>
-    </div>
   </div>
 </div>
 
 <style>
-  /* VARIABLES */
-  :root {
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-    --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  }
-
-  /* CONTAINER */
   #welcome {
-    position: relative;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 80px 10%;
-    background: linear-gradient(135deg, #0f0c29 0%, #231f4a 50%, #1c1b33 100%);
-    overflow: hidden;
+    padding: calc(var(--nav-h) + clamp(56px, 10vh, 112px)) 0 clamp(56px, 9vh, 96px);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  /* BACKGROUND ANIMATION */
-  .background-animation {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    z-index: 0;
-  }
-
-  .circle {
-    position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(102, 126, 234, 0.16) 0%, transparent 70%);
-    animation: float 20s infinite ease-in-out;
-  }
-
-  .circle-1 {
-    width: 300px;
-    height: 300px;
-    top: 10%;
-    left: 10%;
-    animation-delay: 0s;
-  }
-
-  .circle-2 {
-    width: 200px;
-    height: 200px;
-    top: 60%;
-    right: 15%;
-    animation-delay: 5s;
-    background: radial-gradient(circle, rgba(118, 75, 162, 0.18) 0%, transparent 70%);
-  }
-
-  .circle-3 {
-    width: 250px;
-    height: 250px;
-    bottom: 10%;
-    left: 50%;
-    animation-delay: 10s;
-    background: radial-gradient(circle, rgba(102, 126, 234, 0.12) 0%, transparent 70%);
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    25% {
-      transform: translate(30px, -30px) scale(1.1);
-    }
-    50% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    75% {
-      transform: translate(20px, 30px) scale(1.05);
-    }
-  }
-
-  /* HERO CONTENT */
   .hero-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    max-width: 900px;
-    width: 100%;
-    padding-bottom: 130px;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
   }
 
   .hero-text {
-    animation: fadeInUp 1s ease-out;
+    max-width: 760px;
+    animation: hero-in 400ms var(--ease) both;
   }
 
-  @keyframes fadeInUp {
+  @keyframes hero-in {
     from {
       opacity: 0;
-      transform: translateY(40px);
+      transform: translateY(8px);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
   }
 
-  /* TITLE WITH GLITCH EFFECT */
-  .glitch {
-    font-size: 5rem;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 30px;
-    position: relative;
+  .kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 3px;
-    text-shadow: 0 0 24px rgba(102, 126, 234, 0.35);
+    color: var(--color-accent);
+    margin-bottom: 16px;
   }
 
+  .hero-name {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--color-fg);
+    margin-bottom: 20px;
+  }
 
-  /* SUBTITLE */
   .subtitle-wrapper {
-    margin-bottom: 35px;
+    margin-bottom: 28px;
   }
 
   .subtitle {
-    font-size: 1.8rem;
-    color: #e0e0e0;
-    margin-bottom: 15px;
-    font-weight: 300;
-    animation: fadeInUp 1.2s ease-out;
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    font-weight: 500;
+    color: var(--color-fg-soft);
+    margin-bottom: 20px;
   }
 
   .description {
-    font-size: 1.3rem;
-    line-height: 1.6;
-    max-width: 780px;
-    margin: 0 auto 12px;
-    color: #b0b0b0;
-    font-weight: 400;
-    animation: fadeInUp 1.4s ease-out;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    margin-bottom: 12px;
   }
 
   .highlight {
-    color: #a5b4fc;
+    color: var(--color-fg);
     font-weight: 600;
   }
 
-  /* TAGS */
   .tags {
     display: flex;
-    justify-content: center;
-    gap: 15px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
-    animation: fadeInUp 1.6s ease-out;
+    gap: 8px;
+    margin-bottom: 32px;
   }
 
   .tag {
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 0.875rem;
     font-weight: 500;
-    transition: all 0.3s ease;
+    color: var(--color-fg-soft);
+    background: var(--color-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
   }
 
-  .tag:hover {
-    background: rgba(102, 126, 234, 0.3);
-    border-color: rgba(102, 126, 234, 0.5);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.22);
-  }
-
-  /* CTA BUTTONS */
   .cta-buttons {
     display: flex;
-    justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
-    animation: fadeInUp 1.8s ease-out;
+    gap: 12px;
   }
 
   .btn {
-    padding: 15px 35px;
-    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 0.975rem;
     font-weight: 600;
-    border-radius: 50px;
     text-decoration: none;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-  }
-
-  .btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
-    transform: translate(-50%, -50%);
-    transition: width 0.5s, height 0.5s;
-  }
-
-  .btn:hover::before {
-    width: 300px;
-    height: 300px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
   }
 
   .btn-primary {
-    background: var(--primary-gradient);
-    color: white;
-    border: none;
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.22);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 28px rgba(102, 126, 234, 0.32);
+    background: var(--color-accent-hover);
   }
 
   .btn-secondary {
-    background: transparent;
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.28);
-    backdrop-filter: blur(10px);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    border-color: var(--color-border);
   }
 
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.45);
-    transform: translateY(-3px);
+    border-color: var(--color-fg);
   }
 
-  .btn span {
-    position: relative;
-    z-index: 1;
-  }
-
-   /* SCROLL INDICATOR */
-  .scroll-indicator {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 2px;
-    animation: fadeIn 2s ease-out, bounce 2s ease-in-out infinite 3s;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(10px); }
-  }
-
-  .arrow-down {
-    width: 2px;
-    height: 40px;
-    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.6));
-    margin-top: 10px;
-    position: relative;
-  }
-
-  .arrow-down::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 8px solid rgba(255, 255, 255, 0.6);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 1024px) {
-    .glitch {
-      font-size: 4rem;
-    }
-
-    .subtitle {
-      font-size: 1.5rem;
-    }
-
-    .description {
-      font-size: 1.2rem;
-    }
-  }
-
-  @media (max-width: 768px) {
-    #welcome {
-      padding: 60px 5%;
-    }
-
-    .glitch {
-      font-size: 3rem;
-      letter-spacing: 1px;
-    }
-
-    .subtitle {
-      font-size: 1.3rem;
-    }
-
-    .description {
-      font-size: 1.1rem;
-    }
-
-    .tags {
-      gap: 10px;
-    }
-
-    .tag {
-      font-size: 0.9rem;
-      padding: 8px 16px;
-    }
-
-    .cta-buttons {
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .btn {
-      width: 100%;
-      max-width: 280px;
-    }
-
-    .circle-1,
-    .circle-2,
-    .circle-3 {
-      width: 150px;
-      height: 150px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .glitch {
-      font-size: 2.2rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-    }
-
+  @media (max-width: 600px) {
     .description {
       font-size: 1rem;
+    }
+    .btn {
+      flex: 1 1 100%;
     }
   }
 </style>
